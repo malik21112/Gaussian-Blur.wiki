@@ -1,4 +1,4 @@
-Problem Description
+**Problem Description**
 This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in Memory Initialization File (.mif) format with dimensions of 120 height by 160 width pixels. The image undergoes processing through a 3x3 Gaussian kernel, and the result is displayed on a VGA display with a resolution of 640 by 480. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
 Background
 Input Image Processing
