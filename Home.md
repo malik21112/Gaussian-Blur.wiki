@@ -85,11 +85,6 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Color Balance:** Maintained across all RGB channels.
 
 ---
-
-## **Memory Usage**
-- **Frame Buffer:** 19,200 words (24 bits each).
-
----
 # Detailed Implementation
 
 ## Gaussian Blur Process for a 3x3 Blur
