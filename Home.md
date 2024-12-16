@@ -101,9 +101,58 @@ parameter [3:0] CENTER_WEIGHT = 4;    // Center pixel gets weight of 4
 parameter [3:0] ADJACENT_WEIGHT = 2;  // Direct neighbors get weight of 2
 parameter [3:0] CORNER_WEIGHT = 1;    // Corner pixels get weight of 1
 parameter [4:0] TOTAL_WEIGHT = 16;    // Sum of all weights
-
 // Window storage for 3x3 matrix
-reg [23:0] window [8:0];  // Stores 9 pixels (3x3)
+reg [23:0] window [8:0];  // Stores 9 pixels (3x3)'''
+* These parameters define the weights used in the Gaussian blur kernel and set up storage for the 3x3 window of pixels.
+### 2. Pixel Reading Process
+```
+case (pixel_count)
+    0: process_address <= calc_address(x_pos-1, y_pos-1);  // Top-left
+    1: process_address <= calc_address(x_pos, y_pos-1);    // Top-center
+    2: process_address <= calc_address(x_pos+1, y_pos-1);  // Top-right
+//...done similarly for the rest of the 9 pixels
+endcase '''
+* This code reads each pixel position in the 3x3 window using relative addressing from the center position.
+
+### 3. Blur Calculation Process for Center Pixel Calculation
+'''// Center pixel (weight 4)
+r_sum = window[4][23:16] * CENTER_WEIGHT;
+g_sum = window[4][15:8] * CENTER_WEIGHT;
+b_sum = window[4][7:0] * CENTER_WEIGHT;'''
+* Applies a weight of 4 to the center pixel for each color channel.
+* Adjacent Pixels Calculation
+'''// Adjacent pixels (weight 2)
+r_sum = r_sum + (window[1][23:16] + window[3][23:16] + 
+                 window[5][23:16] + window[7][23:16]) * ADJACENT_WEIGHT;
+g_sum = g_sum + (window[1][15:8] + window[3][15:8] + 
+                 window[5][15:8] + window[7][15:8]) * ADJACENT_WEIGHT;
+b_sum = b_sum + (window[1][7:0] + window[3][7:0] + 
+                 window[5][7:0] + window[7][7:0]) * ADJACENT_WEIGHT;
+'''
+
+* Applies a weight of 2 to the adjacent pixels (top, right, bottom, left) for each color channel.
+
+###Corner Pixels Calculation
+'''// Corner pixels (weight 1)
+r_sum = r_sum + (window[0][23:16] + window[2][23:16] + 
+                 window[6][23:16] + window[8][23:16]) * CORNER_WEIGHT;
+g_sum = g_sum + (window[0][15:8] + window[2][15:8] + 
+                 window[6][15:8] + window[8][15:8]) * CORNER_WEIGHT;
+b_sum = b_sum + (window[0][7:0] + window[2][7:0] + 
+                 window[6][7:0] + window[8][7:0]) * CORNER_WEIGHT;'''
+* Applies a weight of 1 to the corner pixels for each color channel.
+
+### Normalization
+'''// Normalize results by shifting right 4 bits (equivalent to dividing by 16)
+processed_data <= {
+    r_sum[11:4],    // Take bits 11:4 of the red sum (divide by 16)
+    g_sum[11:4],    // Take bits 11:4 of the green sum (divide by 16)
+    b_sum[11:4]     // Take bits 11:4 of the blue sum (divide by 16)
+};
+'''
+* This shifts each sum right by 4 bits, effectively dividing by 16 (TOTAL_WEIGHT) to normalize the result.
+
+---
 
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
