@@ -65,7 +65,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
    - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
 3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
 
-* Youtube Video of going through the implementation steps to see continuous blurring:
+## **Youtube Videos** of going through the step-by-step implementation process of continuous Gaussian Blur filter on FPGA:
 [![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/watch/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
 
 ---
@@ -92,7 +92,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 ---
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
+* ![klkl](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2418.jpeg)
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2430.jpeg)
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
