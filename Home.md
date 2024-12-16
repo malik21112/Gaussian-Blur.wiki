@@ -61,7 +61,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 | Processing Time     | Faster                    | Slower due to more multiplication operations                   |
 | Memory Requirement  | Lower                     | Higher                     |
 | Blur Effect         | Subtle                    | Stronger                  |
-| Border Handling     | 1 pixcel border           | 2 pixcel border                  |
+| Border Handling     | 1 pixel border           | 2 pixel border                  |
 | Use Case            | Real-time applications    | Heavy noise reduction     |
 
 **Decision:** A **3x3 blur** was chosen to balance processing efficiency and real-time performance while achieving effective blur results.
