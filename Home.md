@@ -226,15 +226,36 @@ Resolved VGA_Driver issues, enabling image display, however strong green visual 
 
 
 ## **Conclusion**
-This project successfully demonstrates real-time image processing on an FPGA platform. The implementation achieves a smooth **Gaussian blur effect** while maintaining proper **VGA timing and synchronization**. The modular design allows for easy expansion and modification for future enhancements.
+This project successfully demonstrates real-time image processing on an FPGA platform, implementing a Gaussian blur effect while maintaining precise VGA timing and synchronization.
+Key Achievements:
+1. Successfully implemented modular architecture for scalable image processing
+2. Developed efficient memory management using double buffering technique
+3. Established robust timing synchronization between processing and VGA display
+4. Created reliable pixel window processing for 3x3 Gaussian kernel operations
+5. Implemented precise VGA signal generation and display control
+6. Achieved real-time processing performance 
+7. Developed effective border handling for edge pixels
+8. Created a flexible memory-controlled system for coordinated access through the matrix
+
+The project's success in managing real-time constraints while maintaining image quality demonstrates the viability of FPGA platforms for sophisticated image processing tasks. Furthermore, the documented challenges and solutions provide valuable insights for future implementations of more advanced image processing systems on FPGA platforms. Building upon this foundation, the system could be expanded to implement more sophisticated techniques such as:
+
+* Image enhancement through contrast adjustment and brightness optimization
+* Advanced image restoration for noise reduction and artifact removal
+* Edge detection and feature extraction capabilities
+* Real-time image segmentation for object identification
+* Multi-level thresholding for complex scene analysis
+* Image compression algorithms for efficient storage
+* Morphological operations for shape analysis and processing
+* Color space transformations and processing
 
 ---
 
-## **Future Improvements**
+## **Future Improvements to current design **
 1. Support for **larger image resolutions**.
 2. Addition of **other image processing effects**.
 3. Configurable **blur kernel size**.
 4. **Real-time kernel weight adjustment** for dynamic blur intensity.
+5. Implement a 5x5 Gaussian Blur
 
 ---
 # Project Files Reference
