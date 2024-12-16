@@ -63,9 +63,9 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
    - Gaussian blur weights are applied to each color channel (R, G, and B).
    - The result is written back to memory.
    - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
-3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
+3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3] until desired blur is achieved`.
 
-## **Video** going through the step-by-step implementation process of continuous Gaussian Blur filter on FPGA:
+## **Demo Video** going through the step-by-step implementation process of continuous Gaussian Blur filter on FPGA:
 [![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/watch/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
 
 ---
@@ -172,7 +172,7 @@ There were several key stages to show the progression of this project, documente
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2418.jpeg)
 * Resolved overlapping issues and correct image orientation
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2430.jpeg)
-* Gaussian Blur generated with a 3 by 3 Gaussian Kernel via Matlab and displayed on VGA
+* Gaussian Blur generated with a 3x3 Gaussian Kernel via Matlab and displayed on VGA
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
 * Another form of Image overlapping issue due to changes made in the VGA_frame_driver:
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/FullSizeRender.jpeg)
@@ -229,16 +229,17 @@ This project successfully demonstrates real-time image processing on an FPGA pla
 ### `image_processing_system.v`
 - **Purpose:** Top-level module
 - **Responsibilities:**
-  - Coordinates memory access, image processing, and VGA display
+  - Coordinates memory access, image processing, and VGA display via instantiations
   - Handles button debouncing and process control
   - Contains memory arbitration logic
+  - Central system controller and coordinator
 
 ### `image_processor.v`
 - **Purpose:** Implements 3x3 Gaussian blur algorithm
 - **Responsibilities:**
   - Contains pixel window processing logic
   - Manages blur weight calculations
-  - Handles pixel address calculations
+  - Handles pixel address calculations for image processing
 
 ---
 
@@ -268,6 +269,8 @@ This project successfully demonstrates real-time image processing on an FPGA pla
   - Generated using Quartus RAM template
   - Single-port RAM configuration
   - 24-bit color depth
+  - Used to provide necessary image data storage 
+
 
 ### `image.mif`
 - **Purpose:** Memory initialization file
@@ -275,6 +278,7 @@ This project successfully demonstrates real-time image processing on an FPGA pla
   - Contains initial image data
   - 160x120 resolution
   - 24-bit RGB color format
+
 
 ---
 
@@ -286,6 +290,7 @@ This project successfully demonstrates real-time image processing on an FPGA pla
   - Prevents multiple triggers
   - Implements state machine logic
   - Used for KEY[3] processing control
+
 
 ## Memory Map
 
