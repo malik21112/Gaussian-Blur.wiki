@@ -90,6 +90,18 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2418.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2430.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2441.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2449.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/FullSizeRender.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2455.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2457.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2458.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2463.jpeg)
+* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2481.jpeg)
+
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
 - **Problem:** Memory read/write conflicts during processing.
