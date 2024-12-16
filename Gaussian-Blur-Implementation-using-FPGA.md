@@ -1,5 +1,6 @@
 **Problem Description**
-This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in Memory Initialization File (.mif) format with dimensions of 120 height by 160 width pixels. The image undergoes processing through a 3x3 Gaussian kernel, and the result is displayed on a VGA display with a resolution of 640 by 480. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
+
+``This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in Memory Initialization File (.mif) format with dimensions of 120 height by 160 width pixels. The image undergoes processing through a 3x3 Gaussian kernel, and the result is displayed on a VGA display with a resolution of 640 by 480. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
 Background
 Input Image Processing
 The system works with a 160x120 resolution image which is:
@@ -45,11 +46,11 @@ Better for heavy noise reduction
 The 3x3 implementation was chosen for this project to balance processing efficiency with effective blur results while maintaining real-time performance on the FPGA.
 Gaussian Blur Process for a 3x3 Blur
 1. Kernel Parameters and Window Setup
-// Gaussian blur kernel weights
+`// Gaussian blur kernel weights
 parameter [3:0] CENTER_WEIGHT = 4;    // Center pixel gets weight of 4
 parameter [3:0] ADJACENT_WEIGHT = 2;  // Direct neighbors get weight of 2
 parameter [3:0] CORNER_WEIGHT = 1;    // Corner pixels get weight of 1
 parameter [4:0] TOTAL_WEIGHT = 16;    // Sum of all weights
 
 // Window storage for 3x3 matrix
-reg [23:0] window [8:0];  // Stores 9 pixels (3x3)
+reg [23:0] window [8:0];  // Stores 9 pixels (3x3)`
