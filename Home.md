@@ -127,7 +127,7 @@ b_sum = window[4][7:0] * CENTER_WEIGHT;
 ```
 * Applies a weight of 4 to the center pixel for each color channel.
 
-Adjacent Pixels Calculation
+###Adjacent Pixels Calculation
 ```verilog
 / Adjacent pixels (weight 2)
 r_sum = r_sum + (window[1][23:16] + window[3][23:16] + 
@@ -139,7 +139,7 @@ b_sum = b_sum + (window[1][7:0] + window[3][7:0] +
 ```
 * Applies a weight of 2 to the adjacent pixels (top, right, bottom, left) for each color channel.
 
-Corner Pixels Calculation
+###Corner Pixels Calculation
 ```verilog
 // Corner pixels (weight 1)
 r_sum = r_sum + (window[0][23:16] + window[2][23:16] + 
