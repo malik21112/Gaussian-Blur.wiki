@@ -118,9 +118,9 @@ This project successfully demonstrates real-time image processing on an FPGA pla
 
 ## **Citation and References**
 1. VGA_frame_drkver design and implementation adapted from:
-Dr Peter Jamieson : http://www.drpeterjamieson.com/teaching.html
+*Dr. Peter Jamieson : http://www.drpeterjamieson.com/teaching.html
 2. Double Buffering for Gaussian Blur inspired by:
-https://fpgalover.com/index.php/boards/40-de2-115/100-three-line-buffers-for-image-processing-de2-115
+*https://fpgalover.com/index.php/boards/40-de2-115/100-three-line-buffers-for-image-processing-de2-115
 3. Overall Finite State Machine Design inspired by:
-G. Akkad, R. Ayoubi and A. Abche, "Constant Time Hardware Architecture for a Gaussian Smoothing Filter," 2018 International Conference on Signal Processing and Information Security (ICSPIS), DUBAI, United Arab Emirates, 2018, pp. 1-4, doi: 10.1109/CSPIS.2018.8642751. keywords: {Filtering algorithms;Computer architecture;Field programmable gate arrays;Hardware;Signal processing algorithms;Smoothing methods;Information filtering;spatial filter;constant time;gaussian blur;bit-serial;image processing;SIMD;MIMD;FPGA.},
+*G. Akkad, R. Ayoubi and A. Abche, "Constant Time Hardware Architecture for a Gaussian Smoothing Filter," 2018 International Conference on Signal Processing and Information Security (ICSPIS), DUBAI, United Arab Emirates, 2018, pp. 1-4, doi: 10.1109/CSPIS.2018.8642751. keywords: {Filtering algorithms;Computer architecture;Field programmable gate arrays;Hardware;Signal processing algorithms;Smoothing methods;Information filtering;spatial filter;constant time;gaussian blur;bit-serial;image processing;SIMD;MIMD;FPGA.},
 
