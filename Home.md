@@ -74,22 +74,6 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Pixel Representation:** Each pixel is stored as **24 bits** (8 bits each for R, G, and B channels).
 
 ---
-
-## **Processing Pipeline**
-1. **Initial State:** The display shows the unblurred image loaded from the `.mif` file.
-2. **Processing Trigger:** When `KEY[3]` is pressed:
-   - The system begins Gaussian blur processing.
-   - A **3x3 pixel window** is read from memory.
-   - Gaussian blur weights are applied to each color channel (R, G, and B).
-   - The result is written back to memory.
-   - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
-3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3] until desired blur is achieved`.
-
-## **Demo Video** going through the step-by-step implementation process of continuous Gaussian Blur filter on FPGA:
-[![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/watch/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
-
----
-
 ## **Key Features**
 - **Real-time processing capability**.
 - **Double buffering** to prevent display artifacts.
@@ -103,6 +87,21 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Original Image:** Clear pixel boundaries.
 - **Blurred Image:** Smooth transitions between pixels.
 - **Color Balance:** Maintained across all RGB channels.
+
+---
+
+## **Processing Pipeline**
+1. **Initial State:** The display shows the unblurred image loaded from the `.mif` file.
+2. **Processing Trigger:** When `KEY[3]` is pressed:
+   - The system begins Gaussian blur processing.
+   - A **3x3 pixel window** is read from memory.
+   - Gaussian blur weights are applied to each color channel (R, G, and B).
+   - The result is written back to memory.
+   - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
+3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3] until desired blur is achieved`.
+
+## **Demo Video** going through the step-by-step implementation process of continuous Gaussian Blur filter on FPGA:
+[![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/watch/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
 
 ---
 # Detailed Implementation
