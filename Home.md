@@ -35,13 +35,33 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
   - Corner pixels: **1/16 = 6.25%**.
 - All weights sum to **1 (16/16)** to maintain image brightness.
 
+## Eventhough a 5x5 Gaussian Blur was not implemented the concept is very similar: 
+### 5x5 Gaussian Kernel:
+```
+| 1 2 2 2 1 |
+| 2 4 4 4 2 |
+| 2 4 12 4 2 | / 76
+| 2 4 4 4 2 |
+| 1 2 2 2 1 |
+```
+### Blur Process:
+* Each pixel processed using **24 surrounding neighbors**
+* **Weight Distribution:**
+  * Center pixel: **12/76** (highest weight)
+  * Inner ring: **4/76**
+  * Edge pixels: **2/76**
+  * Corner pixels: **1/76**
+* All weights sum to **1 (76/76)** for brightness preservation
+
+
 ### **Comparison: 3x3 vs 5x5 Gaussian Blur**
 | Feature             | 3x3 Gaussian Blur          | 5x5 Gaussian Blur          |
 |---------------------|----------------------------|----------------------------|
 | Pixels Used         | 9 pixels                  | 25 pixels                 |
-| Processing Time     | Faster                    | Slower                    |
-| Memory Requirement  | Lower                     | Higher                    |
+| Processing Time     | Faster                    | Slower due to more multiplication operations                   |
+| Memory Requirement  | Lower                     | Higher                     |
 | Blur Effect         | Subtle                    | Stronger                  |
+| Border Handling     | 1 pixcel border           | 2 pixcel border                  |
 | Use Case            | Real-time applications    | Heavy noise reduction     |
 
 **Decision:** A **3x3 blur** was chosen to balance processing efficiency and real-time performance while achieving effective blur results.
