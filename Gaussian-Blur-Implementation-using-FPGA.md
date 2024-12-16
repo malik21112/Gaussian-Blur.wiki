@@ -1,56 +1,120 @@
-**Problem Description**
+# Real-Time Gaussian Blur on Cyclone V FPGA
 
-``This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in Memory Initialization File (.mif) format with dimensions of 120 height by 160 width pixels. The image undergoes processing through a 3x3 Gaussian kernel, and the result is displayed on a VGA display with a resolution of 640 by 480. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
-Background
-Input Image Processing
-The system works with a 160x120 resolution image which is:
-Converted to a Memory Initialization File (.mif) format
-Loaded into the FPGA's memory during programming
-Processed through the Gaussian blur filter
-Scaled up for 640x480 VGA display output requiring precise timing for horizontal and vertical sync signals using a 25MHz pixel clock
-Double buffering technique to prevent display of any visual artifacts leading to undesired anomalies seen in the image
-Gaussian Blur
-A Gaussian blur is a widely used image processing effect that smooths an image by averaging each pixel with its neighbors using a weighted kernel. The 3x3 kernel used in this implementation is:
+## **Problem Description**
+This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in **Memory Initialization File (.mif)** format with dimensions of **120 (height) x 160 (width)** pixels. The image undergoes processing through a **3x3 Gaussian kernel**, and the result is displayed on a **VGA display** with a resolution of **640x480**. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
+
+---
+
+## **Background**
+### **Input Image Processing**
+The system works with a **160x120 resolution image** that is:
+1. Converted to a **Memory Initialization File (.mif)** format.
+2. Loaded into the FPGA's memory during programming.
+3. Processed through the **Gaussian blur filter**.
+4. Scaled up for **640x480 VGA display output**, requiring precise timing for horizontal and vertical sync signals using a **25MHz pixel clock**.
+
+**Key Techniques:**
+- **Double buffering**: Prevents display of visual artifacts or anomalies during processing.
+
+---
+
+## **Gaussian Blur**
+A Gaussian blur is a widely used image processing effect that smooths an image by averaging each pixel with its neighbors using a weighted kernel.
+
+### **3x3 Gaussian Kernel:**
+```
 | 1 2 1 |
 | 2 4 2 | / 16
 | 1 2 1 |
-The blur process:
+```
+### **Blur Process:**
+- Each pixel is processed using its **8 surrounding neighbors**.
+- **Weight Distribution:**
+  - Center pixel: **4/16 = 25%** (highest weight).
+  - Adjacent pixels (top, right, bottom, left): **2/16 = 12.5%**.
+  - Corner pixels: **1/16 = 6.25%**.
+- All weights sum to **1 (16/16)** to maintain image brightness.
 
-Each pixel is processed using its 8 surrounding neighbors
-Center pixel has highest weight (4/16 = 25%)
-Adjacent pixels (top, right, bottom, left) have medium weight (2/16 = 12.5%)
-Corner pixels have lowest weight (1/16 = 6.25%)
-All weights sum to 1 (16/16) to maintain image brightness 
-Comparison with 5x5 Gaussian Blur
-While this project implements a 3x3 Gaussian blur, a 5x5 blur is another common variant. The key differences are:
+### **Comparison: 3x3 vs 5x5 Gaussian Blur**
+| Feature             | 3x3 Gaussian Blur          | 5x5 Gaussian Blur          |
+|---------------------|----------------------------|----------------------------|
+| Pixels Used         | 9 pixels                  | 25 pixels                 |
+| Processing Time     | Faster                    | Slower                    |
+| Memory Requirement  | Lower                     | Higher                    |
+| Blur Effect         | Subtle                    | Stronger                  |
+| Use Case            | Real-time applications    | Heavy noise reduction     |
 
-3x3 Blur:
+**Decision:** A **3x3 blur** was chosen to balance processing efficiency and real-time performance while achieving effective blur results.
 
-Uses 9 pixels for calculation
-Faster processing time
-Less memory intensive
-More subtle blurring effect
-Better for real-time applications
+---
 
+## **Memory Organization**
+- **Original Image Storage:** Stored as a Memory Initialization File (.mif).
+- **Frame Buffer:** 160x120 pixels (scaled down from 640x480 resolution).
+- **Pixel Representation:** Each pixel is stored as **24 bits** (8 bits each for R, G, and B channels).
 
-5x5 Blur:
+---
 
-Uses 25 pixels for calculation
-More intensive processing
-Requires larger memory window
-Creates stronger blurring effect
-Better for heavy noise reduction
+## **Processing Pipeline**
+1. **Initial State:** The display shows the unblurred image loaded from the `.mif` file.
+2. **Processing Trigger:** When `KEY[3]` is pressed:
+   - The system begins Gaussian blur processing.
+   - A **3x3 pixel window** is read from memory.
+   - Gaussian blur weights are applied to each color channel (R, G, and B).
+   - The result is written back to memory.
+   - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
+3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
 
+---
 
+## **Key Features**
+- **Real-time processing capability**.
+- **Double buffering** to prevent display artifacts.
+- **Debounced button input** for stable operation.
+- **Proper border handling** for edge pixels.
 
-The 3x3 implementation was chosen for this project to balance processing efficiency with effective blur results while maintaining real-time performance on the FPGA.
-Gaussian Blur Process for a 3x3 Blur
-1. Kernel Parameters and Window Setup
-`// Gaussian blur kernel weights
-parameter [3:0] CENTER_WEIGHT = 4;    // Center pixel gets weight of 4
-parameter [3:0] ADJACENT_WEIGHT = 2;  // Direct neighbors get weight of 2
-parameter [3:0] CORNER_WEIGHT = 1;    // Corner pixels get weight of 1
-parameter [4:0] TOTAL_WEIGHT = 16;    // Sum of all weights
+---
 
-// Window storage for 3x3 matrix
-reg [23:0] window [8:0];  // Stores 9 pixels (3x3)`
+## **Visual Results**
+### **Original vs Blurred Image**
+- **Original Image:** Clear pixel boundaries.
+- **Blurred Image:** Smooth transitions between pixels.
+- **Color Balance:** Maintained across all RGB channels.
+
+---
+
+## **Memory Usage**
+- **Frame Buffer:** 19,200 words (24 bits each).
+
+---
+
+## **Implementation Challenges and Solutions**
+### **Challenge 1: Memory Access**
+- **Problem:** Memory read/write conflicts during processing.
+- **Solution:** Implemented **memory arbitration logic** and **double buffering**.
+
+### **Challenge 2: Timing Synchronization**
+- **Problem:** Display artifacts during processing.
+- **Solution:** Synchronized memory access with **VGA timing**.
+
+### **Challenge 3: Border Pixels**
+- **Problem:** Edge artifacts in blur processing.
+- **Solution:** Implemented proper **boundary checking and handling**.
+
+---
+
+## **Conclusion**
+This project successfully demonstrates real-time image processing on an FPGA platform. The implementation achieves a smooth **Gaussian blur effect** while maintaining proper **VGA timing and synchronization**. The modular design allows for easy expansion and modification for future enhancements.
+
+---
+
+## **Future Improvements**
+1. Support for **larger image resolutions**.
+2. Addition of **other image processing effects**.
+3. Configurable **blur kernel size**.
+4. **Real-time kernel weight adjustment** for dynamic blur intensity.
+
+---
+
+## **Citation and References**
+- [Insert References Here]
