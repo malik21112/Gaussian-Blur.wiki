@@ -176,7 +176,7 @@ There were several key stages to show the progression of this project, documente
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
 * Another form of Image overlapping issue due to changes made in the VGA_frame_driver:
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/FullSizeRender.jpeg)
-* Resulted Image when KEY 3 was pressed but unable to see the Gaussian Blur:
+* Result image when KEY 3 was pressed but unable to see the Gaussian Blur:
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/Imagenew%20(1).jpg)
 * Switched back to Switched to a Rick image with a lighter background to better observe any blurring effect:
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2441.jpeg)
@@ -186,7 +186,7 @@ Resolved VGA_Driver issues, enabling image display, however strong green visual 
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2458.jpeg)
 * The output is predominantly green and blue: 
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2455.jpeg)
-* Slightly more clarity but the converted output still had slight green and blue visual artifacts:
+* Slightly more clarity but the converted output still had green and blue visual artifacts:
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2457.jpeg)
 * Final Version with corrected gaussian blur effect, worked on both images: 
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2463.jpeg)
