@@ -93,30 +93,32 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
 * FIRST MIF FILE GENERATED VIA MATLAB showing overlapping of the image
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
 * Resolved overlapping issue but with image rotated in horizontal orientation:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2418.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2418.jpeg)
 * Resolved overlapping issues and correct image orientation
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2430.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2430.jpeg)
 * Gaussian Blur generated with a 3 by 3 Gaussian Kernel via Matlab and displayed on VGA
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2433.jpeg)
 * Another form of Image overlapping issue due to changes made in the VGA_frame_driver:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/FullSizeRender.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/FullSizeRender.jpeg)
 * Resulted Image when KEY 3 was pressed but unable to see the Gaussian Blur:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/Imagenew%20(1).jpg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/Imagenew%20(1).jpg)
 * Switched back to Switched to a Rick image with a lighter background to better observe any blurring effect:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2441.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2441.jpeg)
 * Persistent issues with the VGA_Driver causing overlapping and displaying some visual artifacts:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2449.jpeg)
-* Resolved VGA_Driver issues, enabling image display, however strong green visual artifacts:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2458.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2449.jpeg)
+Resolved VGA_Driver issues, enabling image display, however strong green visual artifacts:
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2458.jpeg)
 * The output is predominantly green and blue: 
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2455.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2455.jpeg)
 * Slightly more clarity but the converted output still had slight green and blue visual artifacts:
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2457.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2457.jpeg)
 * Final Version with corrected gaussian blur effect, worked on both images: 
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2463.jpeg)
-* ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2481.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2463.jpeg)
+![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2481.jpeg)
+
+---
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
 - **Problem:** Memory read/write conflicts during processing.
