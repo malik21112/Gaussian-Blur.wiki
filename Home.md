@@ -65,8 +65,8 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
    - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
 3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
 
-* Video of going through the implementation steps:
-![]([![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/shorts/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
+* Youtube Video of going through the implementation steps to see continuous blurring:
+* [![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/shorts/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
 
 ---
 
