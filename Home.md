@@ -90,6 +90,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Frame Buffer:** 19,200 words (24 bits each).
 
 ---
+
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
 * FIRST MIF FILE GENERATED VIA MATLAB showing overlapping of the image
@@ -119,6 +120,7 @@ Resolved VGA_Driver issues, enabling image display, however strong green visual 
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2481.jpeg)
 
 ---
+
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
 - **Problem:** Memory read/write conflicts during processing.
@@ -134,6 +136,7 @@ Resolved VGA_Driver issues, enabling image display, however strong green visual 
 
 ---
 
+
 ## **Conclusion**
 This project successfully demonstrates real-time image processing on an FPGA platform. The implementation achieves a smooth **Gaussian blur effect** while maintaining proper **VGA timing and synchronization**. The modular design allows for easy expansion and modification for future enhancements.
 
@@ -144,6 +147,100 @@ This project successfully demonstrates real-time image processing on an FPGA pla
 2. Addition of **other image processing effects**.
 3. Configurable **blur kernel size**.
 4. **Real-time kernel weight adjustment** for dynamic blur intensity.
+
+---
+# Project Files Reference
+
+## Core Processing Files
+
+### `image_processing_system.v`
+- **Purpose:** Top-level module
+- **Responsibilities:**
+  - Coordinates memory access, image processing, and VGA display
+  - Handles button debouncing and process control
+  - Contains memory arbitration logic
+
+### `image_processor.v`
+- **Purpose:** Implements 3x3 Gaussian blur algorithm
+- **Responsibilities:**
+  - Contains pixel window processing logic
+  - Manages blur weight calculations
+  - Handles pixel address calculations
+
+---
+
+## VGA Control Files
+
+### `vga_driver.v`
+- **Purpose:** Controls VGA timing signals
+- **Responsibilities:**
+  - Manages display synchronization
+  - Generates horizontal and vertical sync signals
+  - Outputs pixel coordinates
+
+### `vga_frame_driver.v`
+- **Purpose:** Handles frame buffer management
+- **Responsibilities:**
+  - Controls memory read/write operations
+  - Manages VGA output signals
+  - Coordinates display timing
+
+---
+
+## Memory Files
+
+### `vga_frame.v`
+- **Purpose:** Implements frame buffer memory
+- **Details:**
+  - Generated using Quartus RAM template
+  - Single-port RAM configuration
+  - 24-bit color depth
+
+### `image.mif`
+- **Purpose:** Memory initialization file
+- **Details:**
+  - Contains initial image data
+  - 160x120 resolution
+  - 24-bit RGB color format
+
+---
+
+## Support Files
+
+### `debounce.v`
+- **Purpose:** Button debouncing module
+- **Details:**
+  - Prevents multiple triggers
+  - Implements state machine logic
+  - Used for KEY[3] processing control
+
+---
+
+## Project Configuration Files
+
+### `DE2_115.qsf`
+- **Purpose:** Quartus project settings
+- **Details:**
+  - Pin assignments for DE2-115 board
+  - Timing constraints
+  - Synthesis settings
+
+### `DE2_115.sdc`
+- **Purpose:** Timing constraints file
+- **Details:**
+  - Clock definitions
+  - FPGA timing requirements
+  - Setup and hold time specifications
+
+---
+
+## Memory Map
+
+- **Frame Buffer:**
+  - **Size:** 19,200 words (160 x 120)
+  - **Word Size:** 24 bits
+  - **Total Memory:** 460,800 bits
+  - **Address Range:** `0x0000` to `0x4B00`
 
 ---
 
