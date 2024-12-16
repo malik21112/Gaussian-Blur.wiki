@@ -65,6 +65,9 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
    - **Processing Time:** ~50ms (with debouncing), with a **frame update rate of 60Hz**.
 3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
 
+* Video of going through the implementation steps:
+![]([![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/shorts/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
+
 ---
 
 ## **Key Features**
@@ -102,7 +105,6 @@ There were several key stages to show the progression of this project, documente
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2458.jpeg)
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2463.jpeg)
 * ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2481.jpeg)
-
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
 - **Problem:** Memory read/write conflicts during processing.
