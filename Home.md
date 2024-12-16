@@ -89,7 +89,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 ---
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
-# ![](![alt text](https://github.com/malik21112/[Gaussian-Blur]/blob/malik21112-documentedimages-1/IMG_2428.jpg?raw=true))
+![](![alt text](https://github.com/malik21112/[Gaussian-Blur]/blob/malik21112-documentedimages/IMG_2428.jpg?raw=true))
 
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
