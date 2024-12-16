@@ -1,4 +1,4 @@
-# Real-Time Gaussian Blur on Cyclone V FPGA
+# Gaussian Blur Image Processing on Cyclone V FPGA
 
 ## **Problem Description**
 This project implements a real-time Gaussian blur effect using a Cyclone V SoC FPGA programmed in Verilog. The system processes an image stored in **Memory Initialization File (.mif)** format with dimensions of **120 (height) x 160 (width)** pixels. The image undergoes processing through a **3x3 Gaussian kernel**, and the result is displayed on a **VGA display** with a resolution of **640x480**. The implementation focuses on maintaining proper timing and synchronization between memory access, image processing, and VGA display.
@@ -117,4 +117,10 @@ This project successfully demonstrates real-time image processing on an FPGA pla
 ---
 
 ## **Citation and References**
-- [Insert References Here]
+1. VGA_frame_drkver design and implementation adapted from:
+Dr Peter Jamieson : http://www.drpeterjamieson.com/teaching.html
+2. Double Buffering for Gaussian Blur inspired by:
+https://fpgalover.com/index.php/boards/40-de2-115/100-three-line-buffers-for-image-processing-de2-115
+3. Overall Finite State Machine Design inspired by:
+G. Akkad, R. Ayoubi and A. Abche, "Constant Time Hardware Architecture for a Gaussian Smoothing Filter," 2018 International Conference on Signal Processing and Information Security (ICSPIS), DUBAI, United Arab Emirates, 2018, pp. 1-4, doi: 10.1109/CSPIS.2018.8642751. keywords: {Filtering algorithms;Computer architecture;Field programmable gate arrays;Hardware;Signal processing algorithms;Smoothing methods;Information filtering;spatial filter;constant time;gaussian blur;bit-serial;image processing;SIMD;MIMD;FPGA.},
+
