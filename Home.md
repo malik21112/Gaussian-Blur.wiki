@@ -103,15 +103,14 @@ parameter [3:0] CORNER_WEIGHT = 1;    // Corner pixels get weight of 1
 parameter [4:0] TOTAL_WEIGHT = 16;    // Sum of all weights
 // Window storage for 3x3 matrix
 reg [23:0] window [8:0];  // Stores 9 pixels (3x3)'''
-* These parameters define the weights used in the Gaussian blur kernel and set up storage for the 3x3 window of pixels.
+* These parameters define the weights used in the Gaussian blur kernel and set up storage for the 3x3 window of pixels.```
 ### 2. Pixel Reading Process
-```
-case (pixel_count)
+```case (pixel_count)
     0: process_address <= calc_address(x_pos-1, y_pos-1);  // Top-left
     1: process_address <= calc_address(x_pos, y_pos-1);    // Top-center
     2: process_address <= calc_address(x_pos+1, y_pos-1);  // Top-right
-//...done similarly for the rest of the 9 pixels
-endcase '''
+//....done similarly for the rest of the 9 pixels
+endcase ```
 * This code reads each pixel position in the 3x3 window using relative addressing from the center position.
 
 ### 3. Blur Calculation Process for Center Pixel Calculation
