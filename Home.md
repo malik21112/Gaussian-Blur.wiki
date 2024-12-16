@@ -87,6 +87,9 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Frame Buffer:** 19,200 words (24 bits each).
 
 ---
+## **Project Developmental Stages**
+There were several key stages to show the progression of this project, documented below: 
+# 
 
 ## **Implementation Challenges and Solutions**
 ### **Challenge 1: Memory Access**
