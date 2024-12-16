@@ -90,6 +90,20 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 - **Frame Buffer:** 19,200 words (24 bits each).
 
 ---
+# Detailed Implementation
+
+## Gaussian Blur Process for a 3x3 Blur
+
+### 1. Kernel Parameters and Window Setup
+```verilog
+// Gaussian blur kernel weights
+parameter [3:0] CENTER_WEIGHT = 4;    // Center pixel gets weight of 4
+parameter [3:0] ADJACENT_WEIGHT = 2;  // Direct neighbors get weight of 2
+parameter [3:0] CORNER_WEIGHT = 1;    // Corner pixels get weight of 1
+parameter [4:0] TOTAL_WEIGHT = 16;    // Sum of all weights
+
+// Window storage for 3x3 matrix
+reg [23:0] window [8:0];  // Stores 9 pixels (3x3)
 
 ## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
@@ -213,26 +227,6 @@ This project successfully demonstrates real-time image processing on an FPGA pla
   - Prevents multiple triggers
   - Implements state machine logic
   - Used for KEY[3] processing control
-
----
-
-## Project Configuration Files
-
-### `DE2_115.qsf`
-- **Purpose:** Quartus project settings
-- **Details:**
-  - Pin assignments for DE2-115 board
-  - Timing constraints
-  - Synthesis settings
-
-### `DE2_115.sdc`
-- **Purpose:** Timing constraints file
-- **Details:**
-  - Clock definitions
-  - FPGA timing requirements
-  - Setup and hold time specifications
-
----
 
 ## Memory Map
 
