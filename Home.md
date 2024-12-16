@@ -11,7 +11,7 @@ The system works with a **160x120 resolution image** that is:
 1. Converted to a **Memory Initialization File (.mif)** format.
 2. Loaded into the FPGA's memory during programming.
 3. Processed through the **Gaussian blur filter**.
-4. Scaled up for **640x480 VGA display output**, requiring precise timing for horizontal and vertical sync signals using a **25MHz pixel clock**.
+4. Scaled up for **640x480 VGA display output**, requiring precise timing for horizontal and vertical sync signals using a **50MHz pixel clock**.
 
 **Key Techniques:**
 - **Double buffering**: Prevents display of visual artifacts or anomalies during processing.
