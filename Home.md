@@ -66,7 +66,7 @@ A Gaussian blur is a widely used image processing effect that smooths an image b
 3. **Continual Blurring:** Press `KEY[0]` followed by `KEY[3]`.
 
 * Youtube Video of going through the implementation steps to see continuous blurring:
-* [![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/shorts/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
+[![Watch the Video](https://img.youtube.com/vi/fJu5szOOmhQ/0.jpg)](https://youtube.com/watch/fJu5szOOmhQ?si=awg3yDo16bxwaMke))
 
 ---
 
