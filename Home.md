@@ -177,8 +177,7 @@ processed_data <= {
 * This shifts each sum right by 4 bits, effectively dividing by 16 (TOTAL_WEIGHT) to normalize the result.
 
 ---
-<details>
-  <summary>## **Project Developmental Stages**</summary>
+## **Project Developmental Stages**
 There were several key stages to show the progression of this project, documented below: 
 * FIRST MIF FILE GENERATED VIA MATLAB showing overlapping of the image
 ![](https://github.com/malik21112/Gaussian-Blur/blob/malik21112-documentedimages-1/IMG_2428.jpeg)
